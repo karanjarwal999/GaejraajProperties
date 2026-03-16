@@ -1,0 +1,205 @@
+.heroSection {
+  padding: 10rem 0 7rem;
+}
+
+.heroBg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.floatingShape {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(40px);
+  background: linear-gradient(
+    135deg,
+    rgba(58, 134, 255, 0.15) 0%,
+    rgba(255, 0, 110, 0.1) 100%
+  );
+  animation: floatShape 20s linear infinite;
+}
+
+.shapeOne {
+  top: -6rem;
+  left: -6rem;
+  width: 25rem;
+  height: 25rem;
+  animation-delay: 0s;
+}
+
+.shapeTwo {
+  right: 10%;
+  bottom: -3rem;
+  width: 19rem;
+  height: 19rem;
+  animation-delay: -5s;
+  animation-duration: 25s;
+}
+
+.shapeThree {
+  top: 30%;
+  right: 20%;
+  width: 13rem;
+  height: 13rem;
+  animation-delay: -10s;
+  animation-duration: 30s;
+}
+
+.offerBadge {
+  position: absolute;
+  top: -3.5rem;
+  right: 0;
+  z-index: 10;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #8338ec 0%, #ff006e 100%);
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff;
+  animation: badgeBounce 2s infinite;
+}
+
+.heroTitle {
+  margin-bottom: 1.25rem;
+  font-size: clamp(3rem, 6vw, 4.75rem);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: linear-gradient(to right, #ffffff 0%, #93c5fd 45%, #c084fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  animation: textReveal 1.4s ease-out;
+}
+
+.searchShell {
+  margin: 0 auto;
+  max-width: 56rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 1.5rem;
+  backdrop-filter: blur(10px);
+  animation: slideUp 1s ease-out 0.4s both;
+}
+
+.activeTabLine {
+  position: absolute;
+  bottom: -1rem;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #8338ec 0%, #ff006e 100%);
+}
+
+.statCard {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 1.75rem;
+  text-align: center;
+  color: #fff;
+  backdrop-filter: blur(10px);
+  transition:
+    transform 0.35s ease,
+    background 0.35s ease;
+}
+
+.statCard::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.12),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.statCard:hover::before {
+  left: 120%;
+}
+
+.statCard:hover {
+  transform: translateY(-10px);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+@keyframes floatShape {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  25% {
+    transform: translate(30px, 50px) rotate(90deg);
+  }
+
+  50% {
+    transform: translate(0, 100px) rotate(180deg);
+  }
+
+  75% {
+    transform: translate(-30px, 50px) rotate(270deg);
+  }
+
+  100% {
+    transform: translate(0, 0) rotate(360deg);
+  }
+}
+
+@keyframes textReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes badgeBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@media (max-width: 768px) {
+  .heroSection {
+    padding: 9rem 0 5rem;
+  }
+
+  .searchShell {
+    padding: 1rem;
+  }
+}

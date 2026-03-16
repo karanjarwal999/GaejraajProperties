@@ -1,26 +1,24 @@
-import '@/styles/globals.css';
-import type { Metadata } from 'next';
-import Link from 'next/link';
+import type { Metadata } from "next";
+import "../styles/globals.css";
+import Header from "@/components/layout/header";
+import Footer from "@/components/layout/footer";
 
 export const metadata: Metadata = {
-  title: 'My App',
-  description: 'Starter structure for a Next.js app with frontend and backend in one codebase.',
+  title: "Gaejraaj Properties",
+  description: "Premium real estate experience",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <html lang="en">
-      <body>
-        <header className="header">
-          <nav className="nav">
-            <Link href="/">Home</Link>
-            <Link href="/products">Products</Link>
-            <Link href="/profile">Profile</Link>
-            <Link href="/admin">Admin</Link>
-            <Link href="/login">Login</Link>
-          </nav>
-        </header>
-        <main className="container">{children}</main>
+      <body className="bg-brand text-slate-900 antialiased">
+        <Header />
+        <main className="min-h-screen pt-24">{children}</main>
+        <Footer />
       </body>
     </html>
   );
